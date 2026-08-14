@@ -14,9 +14,18 @@ config/name="Tavi Town Prototype"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Variables="*uid://fh1r5e55i08e"
+Switches="*uid://dycdujq2mi3mh"
+Settings="*uid://dv78d53w850xw"
+AudioManager="*uid://cqre1d7efrq45"
+
 [display]
 
-window/stretch/mode="canvas_items"
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
 [physics]

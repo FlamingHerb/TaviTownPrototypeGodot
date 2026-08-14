@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqre1d7efrq45"]
+
+[ext_resource type="Script" uid="uid://dbew4151v5ek8" path="res://scripts/global/audio_manager.gd" id="1_aybmh"]
+
+[node name="AudioManager" type="Node" unique_id=77945714]
+process_mode = 3
+script = ExtResource("1_aybmh")
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1726371163]
+unique_name_in_owner = true
+bus = &"BGM"
+
+[node name="BGS" type="AudioStreamPlayer" parent="." unique_id=989414471]
+unique_name_in_owner = true
+bus = &"BGS"
+
+[node name="ME" type="AudioStreamPlayer" parent="." unique_id=790411392]
+unique_name_in_owner = true
+bus = &"ME"
+
+[node name="SFX" type="Node" parent="." unique_id=2057131883]
+
+[connection signal="finished" from="ME" to="." method="_on_me_finished"]
