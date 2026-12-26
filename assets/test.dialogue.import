@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://em727k2won0t"
+path="res://.godot/imported/test.dialogue-47950b192a60ac15c11d05d7fc67f720.tres"
+
+[deps]
+
+source_file="res://assets/test.dialogue"
+dest_files=["res://.godot/imported/test.dialogue-47950b192a60ac15c11d05d7fc67f720.tres"]
+
+[params]
+
+defaults=true

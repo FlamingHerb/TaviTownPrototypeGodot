@@ -4,3 +4,9 @@
 
 [node name="GameCore" type="Node" unique_id=270611375]
 script = ExtResource("1_3ljuc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=404374542]
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=468050618]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1377592744]

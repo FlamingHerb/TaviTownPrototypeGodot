@@ -3,148 +3,133 @@
 #===============================================================================
 extends Node
 
-@onready var bgm_player: AudioStreamPlayer = %BGM
-@onready var bgs_player: AudioStreamPlayer = %BGS
-@onready var me_player: AudioStreamPlayer = %ME
-
+@onready var background_music: AudioStreamPlayer = %BGM
+@onready var background_sound: AudioStreamPlayer = %BGS
 @onready var sound_effect_queue = $SFX
 
-var _bgm_saved_position: float = 0.0
-var _bgm_stream: AudioStream = null
 
-## Called when the node enters the scene tree for the first time.
+# Called when the node enters the scene tree for the first time.
 func _ready():
 	pass # Replace with function body.
 
-## Called every frame.[br]
-## - _delta: Time elapsed since the previous frame, in seconds.
+# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	pass
 
 #region BGM
-## Plays the given stream as BGM, replacing any BGM currently playing. Does nothing if the same stream is already set.[br]
-## - stream: The AudioStream to play as the background music.[br]
-## - volume: Linear volume (0.0 to 1.0). Defaults to 0.
-func play_bgm(stream: AudioStream, volume: float = 0):
+## Plays BGM. Replaces if BGM currently playing.
+func bgm_play(path: String, volume: float = 0):
+	
+	var new_music = load(path)
+	
 	# Check if BGM is the same
-	if bgm_player.stream == stream:
-		print("The same music.")
+	if background_music.stream == new_music:
 		return
 	
-	# For saving later.
-	_bgm_stream = stream
+	# Switches BGM.
+	if background_music.playing:
+		bgm_stop()
 	
-	_start_bgm(volume)
+	background_music.stream = load(path)
+	
+	#match background_music.stream:
+		#AudioStreamWAV:
+			#background_music.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		#_:
+			#background_music.stream.loop = true
+			
+	background_music.volume_db = volume
+	background_music.play()
 
-## Internal: starts playing the saved BGM stream at the given volume.[br]
-## - volume: Linear volume (0.0 to 1.0) for the BGM.
-func _start_bgm(volume: float) -> void:
-	bgm_player.stream = _bgm_stream
-	bgm_player.volume_db = linear_to_db(volume)
-	bgm_player.play()
+func bgm_pause(value: bool):
+	background_music.stream_paused = value
 
-## Pauses or resumes the BGM player.[br]
-## - value: If true, pauses playback; if false, resumes it.
-func pause_bgm(value: bool):
-	bgm_player.stream_paused = value
+func bgm_fade(fade: float = 0):
+	var tween = get_tree().create_tween()
+	tween.tween_property(background_music, "volume_db", -80, fade)
+	await tween.finished
 
-## Stops the BGM, optionally fading it out over time before stopping.[br]
-## - fade: Duration in seconds to fade out. 0 stops instantly. Defaults to 0.
-func stop_bgm(fade: float = 0):
+## Stops BGM, as expected.
+func bgm_stop(fade: float = 0):
 	if fade > 0:
 		var tween = get_tree().create_tween()
-		tween.tween_property(bgm_player, "volume_db", -80, fade)
+		tween.tween_property(background_music, "volume_db", -80, fade)
 		await tween.finished
 	
-	bgm_player.stop()
-	bgm_player.volume_db = 0
-	bgm_player.stream = null
-	_bgm_stream = null
+	background_music.stop()
+	background_music.volume_db = 0
+	background_music.stream = null
+
+
 #endregion
 
 #region BGS
-## Plays the given stream as BGS (background sound), replacing any BGS currently playing. The stream is looped. Does nothing if the same stream is already set.[br]
-## - stream: The AudioStream to play as the background sound.[br]
-## - volume: Linear volume (0.0 to 1.0). Defaults to 0.
-func play_bgs(stream: AudioStream, volume: float = 0):
+## Plays BGS. Replaces if BGS currently playing.
+func bgs_play(path: String):
+	var new_music = load(path)
+	
 	# Check if BGM is the same
-	if bgs_player.stream == stream:
-		print("The same music.")
+	if background_sound.stream == new_music:
 		return
 	
-	bgs_player.stream = stream
-	bgs_player.volume_db = linear_to_db(volume)
-	bgs_player.stream.loop = true
-	bgs_player.play()
+	# Switches BGM.
+	if background_sound.playing:
+		bgs_stop()
+	
+	background_sound.stream = load(path)
+	background_sound.play()
 
-## Stops the BGS, optionally fading it out over time before stopping.[br]
-## - fade: Duration in seconds to fade out. 0 stops instantly. Defaults to 0.
-func stop_bgs(fade: float = 0):
-	if fade > 0:
-		var tween = get_tree().create_tween()
-		tween.tween_property(bgs_player, "volume_db", -80, fade)
-		await tween.finished
+## Stops BGS, as expected.
+func bgs_stop():
+	background_sound.stop()
+	background_sound.stream = null
 
-	bgs_player.stop()
-	bgs_player.stream = null
-
-## Sets the volume of the "BGS" audio bus directly.[br]
-## - volume: Linear volume (0.0 to 1.0) applied to the BGS bus.
 func bgs_volume(volume: float):
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("BGS"),linear_to_db(volume))
+	background_sound.volume_db = linear_to_db(volume)
+	#AudioServer.set_bus_volume_db(AudioServer.get_bus_index("BGS"),linear_to_db(volume))
+	
 #endregion
 
-## Plays a ME (music effect) on top of the BGM. If BGM is playing, its position is saved and it is paused until the ME finishes.[br]
-## - stream: The AudioStream to play as the music effect.[br]
-## - volume: Linear volume (0.0 to 1.0). Defaults to 0.
-func play_me(stream: AudioStream, volume: float = 0) -> void:
-	if bgm_player.playing:
-		_bgm_saved_position = bgm_player.get_playback_position()
-		bgm_player.stream_paused = true
-
-	me_player.volume_db = linear_to_db(volume)
-	me_player.stream = stream
-	me_player.play()
-
-## Signal handler: resumes the BGM from its saved position once the ME has finished playing.
-func _on_me_finished() -> void:
-	if bgm_player.stream != null:
-		bgm_player.stream_paused = false
-		bgm_player.seek(_bgm_saved_position)
-
 #region SFX
-## Plays a one-shot sound effect (SE) on the "SFX" bus. Creates a new AudioStreamPlayer per effect, which frees itself on completion.[br]
-## - stream: The AudioStream to play as the sound effect.[br]
-## - volume: Linear volume (0.0 to 1.0). Defaults to 0.
-func play_se(stream: AudioStream, volume: float = 0):
+## Path and float from 0.0 to 1.0
+func sfx_play(path, vol: float = 1.0):
 	var sfx = AudioStreamPlayer.new()
 	sound_effect_queue.add_child(sfx)
 	sfx.finished.connect(_sfx_free.bind(sfx))
 	sfx.bus = &"SFX"
 	
-	sfx.stream = stream
-	sfx.volume_db = linear_to_db(volume)
+	#print("Working")
+	if path is String:
+		sfx.stream = load(path)
+	else: 
+		sfx.stream = path
+	
+	sfx.volume_db = linear_to_db(vol)
 	sfx.play()
 
-## Stops and frees all currently playing sound effects.
-func stop_se():
+func sfx_stop_all():
 	for sound in sound_effect_queue.get_children():
 		sound.stop()
+		sound_effect_queue.remove_child(sound)
 		sound.queue_free()
 
-## Internal: frees an SFX AudioStreamPlayer once its playback has finished.[br]
-## - sfx_node: The AudioStreamPlayer node to free.
 func _sfx_free(sfx_node):
 	sfx_node.queue_free()
+
 #endregion
 
-## Pauses the game's audio: stops all SFX and enables the BGM bus's pause effect (effect index 0).
 func pause_game() -> void:
-	stop_se()
+	sfx_stop_all()
 	#bgm_pause(true)
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index("BGM"), 0, true)
 
-## Resumes the game's audio by disabling the BGM bus's pause effect (effect index 0).
 func resume_game() -> void:
 	#bgm_pause(false)
 	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index("BGM"), 0, false)
+
+## Reset to old values.
+## Will ONLY be called by Events.
+func reset() -> void:
+	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index("BGM"), 0, false)
+	AudioServer.set_bus_effect_enabled(AudioServer.get_bus_index("BGS"), 0, false)
+	
