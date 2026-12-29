@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b6wb26k8jguak" path="res://scripts/game_core.gd" id="1_3ljuc"]
 [ext_resource type="PackedScene" uid="uid://bwshmovmxv3et" path="res://scenes/areas/intro.tscn" id="2_cgk2r"]
+[ext_resource type="PackedScene" uid="uid://do7rko3uep3cd" path="res://scenes/dialogue/character_busts.tscn" id="3_0j44o"]
 
 [sub_resource type="Animation" id="Animation_3ljuc"]
 length = 0.001
@@ -49,6 +50,8 @@ starting_scene = ExtResource("2_cgk2r")
 
 [node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=468050618]
 layer = 2
+
+[node name="CharacterBusts" parent="DialogueLayer" unique_id=327141937 instance=ExtResource("3_0j44o")]
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=2071453529]
 layer = 4

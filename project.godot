@@ -26,6 +26,7 @@ AudioManager="*uid://cqre1d7efrq45"
 GameSettings="*uid://bs4leiq0yj1te"
 DataManager="*uid://cq7inaqp2u65f"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+Events="*uid://d2pu1x1wr2t2g"
 
 [dialogue_manager]
 
