@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bwshmovmxv3et"]
+
+[ext_resource type="Script" uid="uid://cqcur1rm7433g" path="res://addons/dialogue_manager/nodes/actionable/dialogue_actionable_2d.gd" id="1_dao11"]
+[ext_resource type="Resource" uid="uid://c3ggqpotpb0qt" path="res://resources/dialogue/intro.dialogue" id="2_dtuxu"]
+
+[node name="Intro" type="Node2D" unique_id=952703941]
+
+[node name="DialogueActionable2D" type="Area2D" parent="." unique_id=43289083]
+script = ExtResource("1_dao11")
+dialogue_resource = ExtResource("2_dtuxu")
+dialogue_cue = "start"
+action_when_scene_starts = true
+metadata/_custom_type_script = "uid://cqcur1rm7433g"
