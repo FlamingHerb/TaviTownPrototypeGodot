@@ -113,7 +113,7 @@ _data = {
 }
 
 [node name="ExampleBalloon" type="CanvasLayer" unique_id=38036521]
-layer = 100
+layer = 3
 script = ExtResource("1_36de5")
 dialogue_resource = ExtResource("2_ithk8")
 auto_start = true

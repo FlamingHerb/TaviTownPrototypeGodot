@@ -12,7 +12,7 @@ var current_area_name: String = "GameArea"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	_goto_area(starting_scene.resource_path)
 
 #region Area Change Functions
 ## First is path.

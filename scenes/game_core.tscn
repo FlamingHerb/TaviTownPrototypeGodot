@@ -51,7 +51,7 @@ starting_scene = ExtResource("2_cgk2r")
 layer = 2
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=2071453529]
-layer = 3
+layer = 4
 
 [node name="Transition" type="ColorRect" parent="TransitionLayer" unique_id=2020880564]
 anchors_preset = 15
@@ -59,10 +59,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
 [node name="WindowLayer" type="CanvasLayer" parent="." unique_id=1377592744]
-layer = 4
+layer = 5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=634630245]
 libraries/ = SubResource("AnimationLibrary_0j44o")
