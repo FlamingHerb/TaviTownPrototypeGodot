@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cduhe0v8pj5od"]
+
+[ext_resource type="Script" uid="uid://dnhob2s8ih64t" path="res://scripts/characters/dialogue_character.gd" id="1_m4mkc"]
+[ext_resource type="Script" uid="uid://cd3222nx3y3k5" path="res://addons/dialogue_manager/nodes/context/dialogue_state_context.gd" id="2_2gv3s"]
+[ext_resource type="Texture2D" uid="uid://5tq8cld5t324" path="res://assets/images/characters/barber/adela-sprite.png" id="2_8w34o"]
+
+[node name="DialogueCharacter" type="Control" unique_id=1569729545]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_m4mkc")
+
+[node name="CharacterImage" type="TextureRect" parent="." unique_id=820451002]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -576.0
+offset_right = 576.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_8w34o")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="DialogueStateContext" type="Node" parent="." unique_id=401516300 node_paths=PackedStringArray("target")]
+script = ExtResource("2_2gv3s")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cd3222nx3y3k5"
