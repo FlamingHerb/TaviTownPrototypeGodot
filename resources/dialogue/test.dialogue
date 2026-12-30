@@ -8,6 +8,9 @@ Octavio: Here are some choices.
 	Adela: You picked the first one.
 - Second one
 	Adela: You picked the second one.
+Adela: [#emotion=fight_unconcerned] I suppose I can...
+Adela: [#emotion=pleasure] I'm just joking.
+Adela: [#emotion=mirage] Or am I?
 - Start again => start
 - End the conversation => END
 => END

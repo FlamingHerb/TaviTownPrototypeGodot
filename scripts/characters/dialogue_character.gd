@@ -51,11 +51,20 @@ func show_character(char_position: Events.BustPosition) -> void:
 	position.x = layer_position_x - (size.x / 2)
 	
 	# Then, set emotion properly.
-	character_image_node.texture = processed_emotions["default"]
+	show_emotion("default")
 	
 	show()
 	
 	#print(position.x)
+
+# Change emotion of the character.
+func show_emotion(emotion: String) -> void:
+	if not processed_emotions.has(emotion):
+		push_warning("There is no emotion called " + emotion + " for " + character_context.alias)
+		return
+	
+	# Change emotion sprite.
+	character_image_node.texture = processed_emotions[emotion]
 
 # Process dialogue line.
 func _process_dialogue_line(line: DialogueLine) -> void:
@@ -63,3 +72,8 @@ func _process_dialogue_line(line: DialogueLine) -> void:
 	if line.character.to_lower() == character_context.alias.to_lower():
 		print(line.character + " is talking!")
 		get_parent().move_child(self, -1) # By telling their estranged parent to do so.		
+	
+	# If there is a tag, let's process it.
+	var emotion_line := line.get_tag_value("emotion")
+	if emotion_line:
+		show_emotion(emotion_line)
