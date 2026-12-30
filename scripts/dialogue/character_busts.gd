@@ -15,6 +15,25 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
+## Add in character. Will search /scenes/characters/ folder.
+func add_character(character: String, char_position: Events.BustPosition) -> void:
+	# Check if character file exists.
+	if not FileAccess.file_exists("res://scenes/characters/" + character + ".tscn"):
+		push_warning("WARNING: " + character + " does not exist!")
+		return
+	
+	# Check if the character is already in the busts.
+	
+	
+	# Load character, instantiate, tell them you are the parent, and quit.
+	var new_character = load("res://scenes/characters/" + character + ".tscn").instantiate()
+	add_child(new_character)
+	new_character.owner = self
+
+	# Then, initiate the process.
+	new_character.show_character(char_position)
+
 # Process dialogue for busts.
 func _process_character_bust(line: DialogueLine) -> void:
-	print(line)
+	#print(line)
+	pass

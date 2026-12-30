@@ -1,11 +1,11 @@
 ~ start
-Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
-Nathan: Here are some choices.
+???: And who might you be?
+$> character_busts.add_character("barber", Events.BustPosition.LEFTMOST)
+Adela: Here are some choices.
 - First one
-	Nathan: You picked the first one.
+	Adela: You picked the first one.
 - Second one
-	Nathan: You picked the second one.
+	Adela: You picked the second one.
 - Start again => start
 - End the conversation => END
-AudioManager
 => END
