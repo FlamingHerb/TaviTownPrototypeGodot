@@ -29,7 +29,6 @@ texture = ExtResource("2_8w34o")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="DialogueStateContext" type="Node" parent="." unique_id=401516300 node_paths=PackedStringArray("target")]
+[node name="DialogueStateContext" type="Node" parent="." unique_id=401516300]
 script = ExtResource("2_2gv3s")
-target = NodePath("..")
 metadata/_custom_type_script = "uid://cd3222nx3y3k5"
