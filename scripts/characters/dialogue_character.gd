@@ -69,9 +69,11 @@ func show_emotion(emotion: String) -> void:
 # Process dialogue line.
 func _process_dialogue_line(line: DialogueLine) -> void:
 	# If the character is talking, then move this character to the front.
-	if line.character.to_lower() == character_context.alias.to_lower():
-		print(line.character + " is talking!")
-		get_parent().move_child(self, -1) # By telling their estranged parent to do so.		
+	if not line.character.to_lower() == character_context.alias.to_lower():
+		return
+	
+	print(line.character + " is talking!")
+	get_parent().move_child(self, -1) # By telling their estranged parent to do so.		
 	
 	# If there is a tag, let's process it.
 	var emotion_line := line.get_tag_value("emotion")

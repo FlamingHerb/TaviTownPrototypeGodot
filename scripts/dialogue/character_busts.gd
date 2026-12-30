@@ -23,7 +23,12 @@ func add_character(character: String, char_position: Events.BustPosition) -> voi
 		return
 	
 	# Check if the character is already in the busts.
-	
+	for child: DialogueCharacter in find_children("*", "DialogueCharacter"):
+		if child.name.to_lower() == character.to_lower():
+			push_error("WARNING: " + character + " already exists! Defaulting")
+			print("WARNING: " + character + " already exists! Defaulting")
+			child.show_character(char_position)
+			return
 	
 	# Load character, instantiate, tell them you are the parent, and quit.
 	var new_character = load("res://scenes/characters/" + character + ".tscn").instantiate()
