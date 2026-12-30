@@ -35,5 +35,4 @@ func add_character(character: String, char_position: Events.BustPosition) -> voi
 
 # Process dialogue for busts.
 func _process_character_bust(line: DialogueLine) -> void:
-	#print(line)
 	pass

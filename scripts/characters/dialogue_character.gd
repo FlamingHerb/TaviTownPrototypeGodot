@@ -7,17 +7,35 @@ extends Control
 ## [important]Must be properly named![/important]
 @export var emotions: Array[CharacterEmotion]
 
+signal dialogue_character_ready
+
 @onready var character_context		:	DialogueStateContext	= $DialogueStateContext
 @onready var character_image_node	:	TextureRect  			= $CharacterImage
 
 const FRAME_WIDTH := 1600
 const GAP := 10
 
+var processed_emotions: Dictionary[String, Texture2D]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	hide()
+	
 	# Then, set up for dialogue processing.
 	if is_instance_valid(DialogueManager):
 		DialogueManager.got_dialogue.connect(_process_dialogue_line)
+	
+	# Then process emotions.
+	_process_emotions()
+	
+	#print(processed_emotions)
+	
+	dialogue_character_ready.emit()
+	
+# Process emotions.
+func _process_emotions() -> void:
+	for emotion: CharacterEmotion in emotions:
+		processed_emotions[emotion.emotion] = emotion.image
 	
 func show_character(char_position: Events.BustPosition) -> void:
 	var actual_frame_width := FRAME_WIDTH / len(Events.BustPosition)
@@ -29,9 +47,15 @@ func show_character(char_position: Events.BustPosition) -> void:
 		+ (actual_frame_width / 2)				# Then half of the frame.
 	)
 	
+	# Set position.
 	position.x = layer_position_x - (size.x / 2)
 	
-	print(position.x)
+	# Then, set emotion properly.
+	character_image_node.texture = processed_emotions["default"]
+	
+	show()
+	
+	#print(position.x)
 
 # Process dialogue line.
 func _process_dialogue_line(line: DialogueLine) -> void:

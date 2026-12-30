@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterEmotion" format=3 uid="uid://djwh8i1wsqtpb"]
+
+[ext_resource type="Texture2D" uid="uid://chbag874o2h7a" path="res://assets/images/characters/barber/adela-pleasure-sprite.png" id="1_5w1xo"]
+[ext_resource type="Script" uid="uid://ciu82eksmgt06" path="res://resources/character/character_emotion_base.gd" id="2_sriae"]
+
+[resource]
+script = ExtResource("2_sriae")
+emotion = "pleasure"
+image = ExtResource("1_5w1xo")
+metadata/_custom_type_script = "uid://ciu82eksmgt06"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterEmotion" format=3 uid="uid://dfyhr75krnahg"]
+
+[ext_resource type="Texture2D" uid="uid://c60l5daqa2ita" path="res://assets/images/characters/barber/adela-long-hair-dropeyes-sprite.png" id="1_2omxf"]
+[ext_resource type="Script" uid="uid://ciu82eksmgt06" path="res://resources/character/character_emotion_base.gd" id="2_y2pb5"]
+
+[resource]
+script = ExtResource("2_y2pb5")
+emotion = "long_hair_dropeyes"
+image = ExtResource("1_2omxf")
+metadata/_custom_type_script = "uid://ciu82eksmgt06"

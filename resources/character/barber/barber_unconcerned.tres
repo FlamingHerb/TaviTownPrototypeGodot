@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterEmotion" format=3 uid="uid://b8yls0ef5fee0"]
+
+[ext_resource type="Texture2D" uid="uid://dkg2oyobnyf1s" path="res://assets/images/characters/barber/adela-unconcerned-sprite.png" id="1_hcghd"]
+[ext_resource type="Script" uid="uid://ciu82eksmgt06" path="res://resources/character/character_emotion_base.gd" id="2_c2ocx"]
+
+[resource]
+script = ExtResource("2_c2ocx")
+emotion = "unconcerned"
+image = ExtResource("1_hcghd")
+metadata/_custom_type_script = "uid://ciu82eksmgt06"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterEmotion" format=3 uid="uid://dvds7vkah8da8"]
+
+[ext_resource type="Texture2D" uid="uid://6w5xqugkgepw" path="res://assets/images/characters/barber/adela-sigh-sprite.png" id="1_p47we"]
+[ext_resource type="Script" uid="uid://ciu82eksmgt06" path="res://resources/character/character_emotion_base.gd" id="2_oukmv"]
+
+[resource]
+script = ExtResource("2_oukmv")
+emotion = "sigh"
+image = ExtResource("1_p47we")
+metadata/_custom_type_script = "uid://ciu82eksmgt06"

@@ -1,7 +1,9 @@
 ~ start
 ???: And who might you be?
-$> character_busts.add_character("barber", Events.BustPosition.LEFTMOST)
-Adela: Here are some choices.
+$> character_busts.add_character("barber", Events.BustPosition.RIGHT)
+Adela: I haven't seen you before.
+$> character_busts.add_character("puppeteer", Events.BustPosition.LEFT)
+Octavio: Here are some choices.
 - First one
 	Adela: You picked the first one.
 - Second one

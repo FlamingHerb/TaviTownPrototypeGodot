@@ -16,17 +16,16 @@ script = ExtResource("1_m4mkc")
 
 [node name="CharacterImage" type="TextureRect" parent="." unique_id=820451002]
 layout_mode = 1
-anchors_preset = 13
+anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
 offset_left = -288.0
+offset_top = 120.0
 offset_right = 288.0
+offset_bottom = 1080.0
 grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("2_8w34o")
-expand_mode = 3
 stretch_mode = 5
 
 [node name="DialogueStateContext" type="Node" parent="." unique_id=401516300]

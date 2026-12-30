@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterEmotion" format=3 uid="uid://bxfnq18bd6o3p"]
+
+[ext_resource type="Texture2D" uid="uid://ce7p5saegf0bf" path="res://assets/images/characters/puppeteer/octavio-pr-img-04.webp" id="1_bovyd"]
+[ext_resource type="Script" uid="uid://ciu82eksmgt06" path="res://resources/character/character_emotion_base.gd" id="2_agyx1"]
+
+[resource]
+resource_name = "Puppeteer Default 2"
+script = ExtResource("2_agyx1")
+emotion = "default2"
+image = ExtResource("1_bovyd")
+metadata/_custom_type_script = "uid://ciu82eksmgt06"

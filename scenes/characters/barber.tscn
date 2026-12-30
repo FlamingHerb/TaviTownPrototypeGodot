@@ -1,9 +1,28 @@
 [gd_scene format=3 uid="uid://b0oejsar0lywq"]
 
 [ext_resource type="PackedScene" uid="uid://cduhe0v8pj5od" path="res://scenes/characters/dialogue_character.tscn" id="1_lm2gl"]
+[ext_resource type="Script" uid="uid://ciu82eksmgt06" path="res://resources/character/character_emotion_base.gd" id="2_52hep"]
+[ext_resource type="Resource" uid="uid://c316qdqrfdsls" path="res://resources/character/barber/barber_default.tres" id="3_rkbjf"]
+[ext_resource type="Resource" uid="uid://dvds7vkah8da8" path="res://resources/character/barber/barber_sigh.tres" id="3_uhiu6"]
+[ext_resource type="Resource" uid="uid://cc8te1a7yjx6d" path="res://resources/character/barber/barber_fight.tres" id="4_cg72v"]
+[ext_resource type="Resource" uid="uid://20kcyh3ehd4h" path="res://resources/character/barber/barber_smile.tres" id="5_5s4wa"]
+[ext_resource type="Resource" uid="uid://c3vhgvvwsg7c7" path="res://resources/character/barber/barber_amazed.tres" id="6_khhdx"]
+[ext_resource type="Resource" uid="uid://d07cjwd3bn6s" path="res://resources/character/barber/barber_mirage.tres" id="7_brfj4"]
+[ext_resource type="Resource" uid="uid://bo2nsqce76qhh" path="res://resources/character/barber/barber_dropeyes.tres" id="9_jy1y6"]
+[ext_resource type="Resource" uid="uid://db5g3qv2y2x6j" path="res://resources/character/barber/barber_fight_dropeyes.tres" id="10_ujt76"]
+[ext_resource type="Resource" uid="uid://bc7lo6tj8pc20" path="res://resources/character/barber/barber_fight_unconcerned.tres" id="11_yrs20"]
+[ext_resource type="Resource" uid="uid://dfyhr75krnahg" path="res://resources/character/barber/barber_long_hair_dropeyes.tres" id="12_mv8ww"]
+[ext_resource type="Resource" uid="uid://djwh8i1wsqtpb" path="res://resources/character/barber/barber_pleasure.tres" id="13_ra205"]
+[ext_resource type="Resource" uid="uid://da0jakb1dj5xy" path="res://resources/character/barber/barber_thinking.tres" id="14_3txck"]
+[ext_resource type="Resource" uid="uid://b8yls0ef5fee0" path="res://resources/character/barber/barber_unconcerned.tres" id="15_lrsob"]
+[ext_resource type="Texture2D" uid="uid://y4lrotmucwqu" path="res://assets/images/characters/barber/adela-fight-sprite.png" id="16_cg72v"]
 
 [node name="Barber" unique_id=1569729545 instance=ExtResource("1_lm2gl")]
+emotions = Array[ExtResource("2_52hep")]([ExtResource("3_rkbjf"), ExtResource("4_cg72v"), ExtResource("5_5s4wa"), ExtResource("4_cg72v"), ExtResource("6_khhdx"), ExtResource("7_brfj4"), ExtResource("3_uhiu6"), ExtResource("9_jy1y6"), ExtResource("10_ujt76"), ExtResource("11_yrs20"), ExtResource("12_mv8ww"), ExtResource("13_ra205"), ExtResource("3_uhiu6"), ExtResource("5_5s4wa"), ExtResource("14_3txck"), ExtResource("15_lrsob")])
+
+[node name="CharacterImage" parent="." index="0" unique_id=820451002]
+texture = ExtResource("16_cg72v")
 
 [node name="DialogueStateContext" parent="." index="1" unique_id=401516300 node_paths=PackedStringArray("target")]
-alias = "Adela"
+alias = "adela"
 target = NodePath("..")
