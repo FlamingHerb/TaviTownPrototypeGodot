@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://yiwi7soc6ggu"]
+
+[ext_resource type="Script" uid="uid://dof0tn60up008" path="res://scripts/test_scene.gd" id="1_g7g4h"]
+[ext_resource type="PackedScene" uid="uid://do7rko3uep3cd" path="res://scenes/dialogue/character_busts.tscn" id="2_j8ivh"]
+
+[node name="TestScene" type="Node" unique_id=1236809122]
+script = ExtResource("1_g7g4h")
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=523319461]
+layer = 2
+
+[node name="CharacterBusts" parent="DialogueLayer" unique_id=327141937 instance=ExtResource("2_j8ivh")]

@@ -1,4 +1,4 @@
-class_name BaseDialogueTestScene extends Node2D
+class_name NewDialogueTestScene extends Node2D
 
 
 @onready var key: String = DMSettings.get_user_value("run_key")
