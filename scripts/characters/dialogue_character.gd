@@ -60,4 +60,6 @@ func show_character(char_position: Events.BustPosition) -> void:
 # Process dialogue line.
 func _process_dialogue_line(line: DialogueLine) -> void:
 	# If the character is talking, then move this character to the front.
-	line.character
+	if line.character.to_lower() == character_context.alias.to_lower():
+		print(line.character + " is talking!")
+		get_parent().move_child(self, -1) # By telling their estranged parent to do so.		
