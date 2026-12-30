@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b0oejsar0lywq"]
+
+[ext_resource type="PackedScene" uid="uid://cduhe0v8pj5od" path="res://scenes/characters/dialogue_character.tscn" id="1_lm2gl"]
+
+[node name="Barber" unique_id=1569729545 instance=ExtResource("1_lm2gl")]
+
+[node name="DialogueStateContext" parent="." index="1" unique_id=401516300 node_paths=PackedStringArray("target")]
+alias = "Adela"
+target = NodePath("..")

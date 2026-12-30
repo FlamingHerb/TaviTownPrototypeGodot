@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cncvdl4exj8h4"]
+
+[ext_resource type="PackedScene" uid="uid://cduhe0v8pj5od" path="res://scenes/characters/dialogue_character.tscn" id="1_ejsnb"]
+
+[node name="Puppeteer" unique_id=1569729545 instance=ExtResource("1_ejsnb")]
+
+[node name="DialogueStateContext" parent="." index="1" unique_id=401516300 node_paths=PackedStringArray("target")]
+alias = "Octavio"
+target = NodePath("..")
